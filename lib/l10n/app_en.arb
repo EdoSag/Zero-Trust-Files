@@ -1,0 +1,155 @@
+{
+  "@@locale": "en",
+  "vault": "Vault",
+  "phone": "Phone",
+  "settings": "Settings",
+  "search": "Search",
+  "more": "More",
+  "cancel": "Cancel",
+  "create": "Create",
+  "delete": "Delete",
+  "rename": "Rename",
+  "open": "Open",
+  "share": "Share",
+  "add": "Add",
+  "loading": "Loading…",
+  "name": "Name",
+  "nameEmpty": "Type a name.",
+  "nameSlash": "A name can't contain / or \\.",
+  "nameDots": "This name can't be used.",
+  "nameTooLong": "This name is too long.",
+  "nameTaken": "\"{name}\" already exists here.",
+  "@nameTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newFolder": "New folder",
+  "sortBy": "Sort by",
+  "sortName": "Name",
+  "sortNewest": "Newest first",
+  "sortLargest": "Largest first",
+  "itemCount": "{count, plural, =0{Empty} =1{1 item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderEmpty": "This folder is empty",
+  "nothingFound": "Nothing found",
+  "noFoldersHere": "No folders here",
+  "somethingWentWrong": "Something went wrong. Nothing was changed.",
+  "cantMoveIntoItself": "A folder can't be moved into itself.",
+  "moveTo": "Move to…",
+  "copyTo": "Copy to…",
+  "moveHere": "Move here",
+  "copyHere": "Copy here",
+  "saveHere": "Save here",
+  "moving": "Moving…",
+  "copying": "Copying…",
+  "deleting": "Deleting…",
+  "encrypting": "Encrypting…",
+  "decrypting": "Decrypting…",
+  "progressBytes": "{done} of {total}",
+  "@progressBytes": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "progressOf": "{index} of {count}",
+  "@progressOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTitle": "Delete \"{name}\"?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openInAnotherApp": "Open in another app",
+  "noAppToOpen": "No app on this phone opens this kind of file.",
+  "cantShowFile": "This file can't be shown here.",
+  "searchVault": "Search the vault",
+  "searchVaultHint": "Search the vault",
+  "vaultEmptyTitle": "Your vault is empty",
+  "vaultEmptyBody": "Files you add are encrypted on this phone before they're stored. Only you can open them.",
+  "cantOpenVault": "The vault couldn't be opened.",
+  "addToVault": "Add to vault",
+  "addFiles": "Add files",
+  "addedToVault": "{count, plural, =1{1 file added to the vault. The original is still on your phone.} other{{count} files added to the vault. The originals are still on your phone.}}",
+  "@addedToVault": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moveToVault": "Move to vault",
+  "copyToVault": "Copy to vault",
+  "movedToVault": "Moved to the vault",
+  "copiedToVault": "Copied to the vault",
+  "deleteVaultFileBody": "It's deleted from the vault on all your devices. This can't be undone.",
+  "deleteVaultFolderBody": "{count, plural, =0{The folder is deleted on all your devices.} =1{The folder and the 1 file in it are deleted on all your devices. This can't be undone.} other{The folder and the {count} files in it are deleted on all your devices. This can't be undone.}}",
+  "@deleteVaultFolderBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openElsewhereBody": "A decrypted copy is handed to the other app. This app deletes its copy when the vault locks, but the other app may keep its own.",
+  "saveToPhone": "Save to phone",
+  "savedAs": "Saved as \"{name}\"",
+  "@savedAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultHolds": "{count, plural, =0{Empty} =1{1 file, {size}} other{{count} files, {size}}}",
+  "@vaultHolds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultLocked": "The vault is locked. Unlock it and try again.",
+  "fileNotOnDevice": "This file hasn't finished uploading from the device that added it.",
+  "accountStorageFull": "Your account's storage is full, so this wasn't added.",
+  "phoneAccessTitle": "Browse your phone's files",
+  "phoneAccessBody": "To show Download, Documents and your other folders, Android asks you to turn on \"All files access\" for ZT Files. The files stay on your phone: nothing here is uploaded.",
+  "allowAccess": "Allow access",
+  "phoneAccessSetting": "Access to phone files",
+  "phoneAccessOn": "Allowed",
+  "phoneAccessOff": "Not allowed",
+  "phoneUnavailable": "Phone storage isn't available on this device.",
+  "phoneStorageError": "The phone's storage refused that. Nothing was changed.",
+  "cantOpenFolder": "This folder can't be opened.",
+  "searchThisFolder": "Search this folder",
+  "showHidden": "Show hidden files",
+  "deletePhoneFileBody": "It's deleted from your phone. This can't be undone.",
+  "deletePhoneFolderBody": "The folder and everything in it are deleted from your phone. This can't be undone."
+}
