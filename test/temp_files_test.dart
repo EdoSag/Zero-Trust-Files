@@ -1,8 +1,12 @@
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
+import 'package:zerotrust_files/common/system.dart';
 import 'package:zerotrust_files/common/temp_files.dart';
+
+import 'support/files_device.dart';
 
 void main() {
   late Directory cache;
@@ -54,4 +58,45 @@ void main() {
     // Nothing to clear is fine too.
     await temp.clear();
   });
+
+  test(
+    'clearing plain copies also removes what an interrupted import left',
+    () async {
+      final copy = await temp.create('passport.pdf');
+      await copy.writeAsString('not encrypted');
+      final chooser = FakeFileChooser();
+      final container = ProviderContainer(
+        overrides: [
+          tempFilesProvider.overrideWithValue(temp),
+          fileChooserProvider.overrideWithValue(chooser),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container.read(clearPlainCopiesProvider)();
+
+      expect(await copy.exists(), isFalse);
+      expect(chooser.cleared, 1);
+    },
+  );
+
+  test('a chooser that fails to clean up does not stop the rest', () async {
+    final copy = await temp.create('notes.txt');
+    final container = ProviderContainer(
+      overrides: [
+        tempFilesProvider.overrideWithValue(temp),
+        fileChooserProvider.overrideWithValue(_FailingChooser()),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(clearPlainCopiesProvider)();
+
+    expect(await copy.exists(), isFalse);
+  });
+}
+
+class _FailingChooser extends FakeFileChooser {
+  @override
+  Future<void> clear() => Future.error(StateError('no cache folder'));
 }

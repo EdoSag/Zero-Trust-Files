@@ -6,7 +6,7 @@ called **ZT Files**; in stores and on release pages, **Zero-Trust Files**.
 Built on [Zero-Trust-Core](https://github.com/EdoSag/Zero-Trust-Core). Part
 of the [Zero-Trust suite](https://zerotrust.bz).
 
-This is the first version (0.1.0). It has been tested in code, not yet on
+This is the first version (0.1.1). It has been tested in code, not yet on
 a phone.
 
 ## What it does

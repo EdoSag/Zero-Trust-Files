@@ -1,7 +1,7 @@
 name: zerotrust_files
 description: "Zero-Trust Files: a file manager for your phone with an end-to-end encrypted vault."
 publish_to: none
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.9.0
