@@ -30,23 +30,13 @@ final filesCollection = ZtCollection<VaultFile>(
   idOf: (f) => f.id,
 );
 
-final vaultFoldersProvider = StreamProvider<List<VaultFolder>>((ref) async* {
-  final store = await ref.watch(ztLocalStoreProvider.future);
-  if (store is ZtLocalStore) {
-    yield* foldersCollection.watch(store);
-  } else {
-    yield await foldersCollection.list(store);
-  }
-});
+final vaultFoldersProvider = StreamProvider<List<VaultFolder>>(
+  (ref) => ztWatchCollection(ref, foldersCollection),
+);
 
-final vaultFilesProvider = StreamProvider<List<VaultFile>>((ref) async* {
-  final store = await ref.watch(ztLocalStoreProvider.future);
-  if (store is ZtLocalStore) {
-    yield* filesCollection.watch(store);
-  } else {
-    yield await filesCollection.list(store);
-  }
-});
+final vaultFilesProvider = StreamProvider<List<VaultFile>>(
+  (ref) => ztWatchCollection(ref, filesCollection),
+);
 
 /// The vault as a tree, kept up to date as items change here or arrive
 /// from another device.

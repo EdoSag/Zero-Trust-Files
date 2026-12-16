@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zero_trust_core/testing.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_files/vault/vault_models.dart';
 import 'package:zerotrust_files/vault/vault_store.dart';
 
-import 'support/fake_sync_backend.dart';
 import 'support/files_device.dart';
 
 Stream<List<int>> bytes(List<int> data, {int chunk = 5}) async* {

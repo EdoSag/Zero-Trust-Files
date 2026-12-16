@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../l10n/l10n.dart';
@@ -21,30 +20,46 @@ class FilesSettingsPage extends ConsumerWidget {
       showSyncStatus: true,
       showStorageUsage: true,
       onSignedOut: () => Navigator.of(context).popUntil((r) => r.isFirst),
-      onOpenUrl: (url) => launchUrl(url, mode: LaunchMode.externalApplication),
-      privacyPolicyUrl: Uri.parse('https://zerotrust.bz/privacy/'),
-      termsUrl: Uri.parse('https://zerotrust.bz/terms/'),
-      supportUrl: Uri.parse('https://zerotrust.bz/support/'),
-      appSection: [
-        ListTile(
-          key: const ValueKey('vaultSize'),
-          leading: const Icon(Icons.lock_outline),
-          title: Text(l.vault),
-          subtitle: Text(
-            tree == null
-                ? l.loading
-                : l.vaultHolds(tree.files.length, formatBytes(tree.totalSize)),
-          ),
+      // Help, privacy and terms are the core's own zerotrust.bz pages,
+      // opened in the browser by the core.
+      groups: [
+        // Two settings: they show on the home itself, under the app's name.
+        ZtSettingsGroup(
+          id: 'files',
+          icon: Icons.folder_outlined,
+          title: l.vault,
+          inline: true,
+          rows: [
+            ZtSettingsRow.tile(
+              ListTile(
+                key: const ValueKey('vaultSize'),
+                leading: const Icon(Icons.lock_outline),
+                title: Text(l.vault),
+                subtitle: Text(
+                  tree == null
+                      ? l.loading
+                      : l.vaultHolds(
+                          tree.files.length,
+                          formatBytes(tree.totalSize),
+                        ),
+                ),
+              ),
+            ),
+            if (phone?.root != null)
+              ZtSettingsRow.tile(
+                ListTile(
+                  key: const ValueKey('phoneAccess'),
+                  leading: const Icon(Icons.folder_outlined),
+                  title: Text(l.phoneAccessSetting),
+                  subtitle: Text(
+                    phone!.granted ? l.phoneAccessOn : l.phoneAccessOff,
+                  ),
+                  trailing: const Icon(Icons.open_in_new),
+                  onTap: () => ref.read(phoneStateProvider.notifier).request(),
+                ),
+              ),
+          ],
         ),
-        if (phone?.root != null)
-          ListTile(
-            key: const ValueKey('phoneAccess'),
-            leading: const Icon(Icons.folder_outlined),
-            title: Text(l.phoneAccessSetting),
-            subtitle: Text(phone!.granted ? l.phoneAccessOn : l.phoneAccessOff),
-            trailing: const Icon(Icons.open_in_new),
-            onTap: () => ref.read(phoneStateProvider.notifier).request(),
-          ),
       ],
     );
   }

@@ -5,14 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zero_trust_core/testing.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_files/app/files_config.dart';
 import 'package:zerotrust_files/common/system.dart';
 import 'package:zerotrust_files/l10n/l10n.dart';
 import 'package:zerotrust_files/phone/phone_access.dart';
 import 'package:zerotrust_files/vault/vault_store.dart';
-
-import 'fake_sync_backend.dart';
 
 /// Everything Files needs to run without Supabase, a keychain or a disk:
 /// an in-memory encrypted store per unlock, [server] for sync, [files] for
@@ -28,7 +27,7 @@ List<Override> filesTestOverrides({
   return [
     ztAppConfigProvider.overrideWithValue(filesAppConfig),
     accountServiceProvider.overrideWithValue(
-      AccountService(SignedOutBackend()),
+      AccountService(const ZtNoAccountBackend()),
     ),
     ztSyncBackendProvider.overrideWithValue(server),
     ztDeviceIdStoreProvider.overrideWithValue(
@@ -67,17 +66,6 @@ List<Override> filesTestOverrides({
       );
     }),
   ];
-}
-
-/// Nobody is signed in: the vault is this phone's own.
-class SignedOutBackend implements AccountBackend {
-  @override
-  String? get currentUserId => null;
-  @override
-  String? get currentEmail => null;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// One install of the app: its own in-memory store and device id, on a
@@ -167,12 +155,15 @@ PickedFile picked(String name, List<int> bytes) =>
 
 /// [home] in the app's own theme and languages.
 Widget filesApp(Widget home, {Locale? locale}) => MaterialApp(
-  theme: ZtTheme.light(accent: ZtTheme.accentFor(filesAppConfig)),
-  locale: locale,
-  supportedLocales: ZtLanguages.supported,
-  localizationsDelegates: const [AppL10n.delegate, ...ZtLanguages.delegates],
-  home: home,
-);
+      theme: ZtTheme.light(accent: ZtTheme.accentFor(filesAppConfig)),
+      locale: locale,
+      supportedLocales: ZtLanguages.supported,
+      localizationsDelegates: const [
+        AppL10n.delegate,
+        ...ZtLanguages.delegates
+      ],
+      home: home,
+    );
 
 /// A 1080x2400 phone, like the devices the app ships to.
 void usePhoneScreen(WidgetTester tester) {

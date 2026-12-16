@@ -148,13 +148,8 @@ jobs:
         # packages/zt_release_checks): key, sync and sign-in vectors run with
         # this app's dependencies, app setup, and the database rules of the
         # pinned core plus every table and function this app calls. A
-        # failure here stops the release.
-        #
-        # Off for now: the checks only run for apps Zero-Trust-Core lists,
-        # and the pinned core (v1.3.0) was released before Files existed.
-        # When the pin in pubspec.yaml moves to a core release that lists
-        # `files`, delete the `if` line below.
-        if: false
+        # failure here stops the release. Core v1.4.0 is the first release
+        # that lists `files`.
         env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: postgres }
         run: dart run zt_release_checks --app files --database
 
