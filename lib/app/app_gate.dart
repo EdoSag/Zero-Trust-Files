@@ -25,23 +25,24 @@ class _AppGateState extends ConsumerState<AppGate> {
   @override
   void initState() {
     super.initState();
-    // Decrypted copies handed to other apps in an earlier run.
-    ref.read(tempFilesProvider).clear().ignore();
+    // Plain copies left by an earlier run: files handed to other apps, and
+    // an import that Android stopped halfway.
+    ref.read(clearPlainCopiesProvider)().ignore();
   }
 
   @override
   Widget build(BuildContext context) {
-    // The vault locked: no decrypted copy of anything in it stays behind.
+    // The vault locked: no plain copy of anything in it stays behind.
     ref.listen(vaultControllerProvider.select((s) => s is VaultUnlocked), (
       was,
       now,
     ) {
-      if (was == true && !now) ref.read(tempFilesProvider).clear().ignore();
+      if (was == true && !now) ref.read(clearPlainCopiesProvider)().ignore();
     });
     return ZtAccountGate(
       emailRedirectTo: EmailLinks.confirmed,
       passwordResetRedirectTo: EmailLinks.passwordReset,
-      onSignedOut: () => ref.read(tempFilesProvider).clear().ignore(),
+      onSignedOut: () => ref.read(clearPlainCopiesProvider)().ignore(),
       home: (_) => const FilesHome(),
     );
   }
