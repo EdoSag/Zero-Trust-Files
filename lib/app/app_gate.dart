@@ -4,7 +4,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../common/temp_files.dart';
 import '../ui/files_home.dart';
-import 'email_links.dart';
+import 'files_config.dart';
 
 /// The shared account gate ([ZtAccountGate]) around Files.
 ///
@@ -40,8 +40,11 @@ class _AppGateState extends ConsumerState<AppGate> {
       if (was == true && !now) ref.read(clearPlainCopiesProvider)().ignore();
     });
     return ZtAccountGate(
-      emailRedirectTo: EmailLinks.confirmed,
-      passwordResetRedirectTo: EmailLinks.passwordReset,
+      emailRedirectTo: ZtEmailLinks.confirmed,
+      // https://zerotrust.bz/auth/files/ (the App Links address).
+      passwordResetRedirectTo: ZtEmailLinks.passwordResetFor(
+        filesAppConfig.appId,
+      ),
       onSignedOut: () => ref.read(clearPlainCopiesProvider)().ignore(),
       home: (_) => const FilesHome(),
     );
