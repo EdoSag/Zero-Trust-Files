@@ -50,6 +50,7 @@ class ZipNode {
   /// became: a later "a/b.txt" finds the same "a", even if it had to be
   /// renamed.
   final _folderNames = <String, ZipNode>{};
+  final _nextNumber = <String, int>{};
 
   bool get isFolder => item == null;
 
@@ -87,15 +88,29 @@ class ZipNode {
     final key = name.toLowerCase();
     final known = _folderNames[key];
     if (known != null) return known;
-    final unique = uniqueName(name, _children.values.map((c) => c.name));
+    final unique = _unique(name);
     final folder = ZipNode._folder(unique, this);
     _children[unique.toLowerCase()] = folder;
     _folderNames[key] = folder;
     return folder;
   }
 
+  /// [name], or the next free "name (n)" when a sibling has it, as
+  /// [uniqueName] picks, without rebuilding the sibling names each time,
+  /// since a zip may hold many thousands of files in one folder.
+  String _unique(String name) {
+    final key = name.toLowerCase();
+    if (!_children.containsKey(key)) return name;
+    var n = _nextNumber[key] ?? 2;
+    while (_children.containsKey(numberedName(name, n).toLowerCase())) {
+      n++;
+    }
+    _nextNumber[key] = n + 1;
+    return numberedName(name, n);
+  }
+
   void _file(String name, ZipItem item) {
-    final unique = uniqueName(name, _children.values.map((c) => c.name));
+    final unique = _unique(name);
     _children[unique.toLowerCase()] = ZipNode._file(unique, this, item);
   }
 

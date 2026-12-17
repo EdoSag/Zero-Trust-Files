@@ -118,6 +118,41 @@ void main() {
       ]);
     });
 
+    test('many files of one name are numbered in order', () {
+      final tree = ZipTree.of([
+        item('a.txt'),
+        item('a (2).txt'),
+        for (var i = 0; i < 3; i++) item('a.txt'),
+      ]);
+      expect(tree.root.files.map((f) => f.name), [
+        'a.txt',
+        'a (2).txt',
+        'a (3).txt',
+        'a (4).txt',
+        'a (5).txt',
+      ]);
+    });
+
+    test('a big folder opens quickly', () {
+      final watch = Stopwatch()..start();
+      final tree = ZipTree.of([
+        for (var i = 0; i < 20000; i++) item('f$i.txt'),
+        for (var i = 0; i < 2000; i++) item('same.txt'),
+      ]);
+      expect(tree.root.files.length, 22000);
+      expect(tree.root.files.last.name, 'same (2000).txt');
+      expect(watch.elapsed, lessThan(const Duration(seconds: 2)));
+    });
+
+    test('the folder for "Extract all" is never "." or ".."', () {
+      expect(zipBaseName('photos.zip'), 'photos');
+      expect(zipBaseName(' photos .zip'), 'photos');
+      expect(zipBaseName('.zip'), '.zip');
+      expect(zipBaseName('..zip'), 'Archive');
+      expect(zipBaseName('...zip'), 'Archive');
+      expect(zipBaseName('${'x' * 250}.zip'), 'Archive');
+    });
+
     test('unsafe names and links are left out and counted', () {
       final tree = ZipTree.of([
         item('ok.txt'),
@@ -273,6 +308,25 @@ void main() {
         toFolder: p.dirname(zipPath),
       );
       expect(again.name, 'trip (2)');
+    });
+
+    test('a zip named "..zip" goes into a new folder', () async {
+      final odd = p.join(p.dirname(zipPath), '..zip');
+      await File(zipPath).copy(odd);
+      final tree = await zips.open(odd);
+      final done = await extractToPhone(
+        zips: zips,
+        storage: storage,
+        zipPath: odd,
+        zipName: '..zip',
+        node: tree.root,
+        toFolder: p.dirname(odd),
+      );
+      expect(done.name, 'Archive');
+      final out = p.join(p.dirname(odd), 'Archive');
+      expect(File(p.join(out, 'readme.txt')).readAsStringSync(), 'hello');
+      expect(File(p.join(p.dirname(odd), 'readme.txt')).existsSync(), isFalse);
+      expect(File(p.join(storage.root, 'readme.txt')).existsSync(), isFalse);
     });
 
     test('one file comes out under its own name', () async {

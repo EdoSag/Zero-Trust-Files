@@ -10,6 +10,7 @@ import '../common/temp_files.dart';
 import '../phone/phone_storage.dart';
 import '../vault/vault_models.dart';
 import '../vault/vault_store.dart';
+import '../common/names.dart';
 import 'zip_reader.dart';
 import 'zip_tree.dart';
 
@@ -64,10 +65,12 @@ Future<void> _create(String source, String target) =>
 
 final zipFilesProvider = Provider<ZipFiles>((ref) => const ZipFiles());
 
-/// "photos" for "photos.zip": the folder an "Extract all" makes.
+/// "photos" for "photos.zip": the folder an "Extract all" makes. A name
+/// that can't be a folder, like the "." of "..zip", becomes "Archive", so
+/// extraction never lands in an existing folder or its parent.
 String zipBaseName(String zipName) {
   final base = p.basenameWithoutExtension(zipName).trim();
-  return base.isEmpty ? 'Archive' : base;
+  return nameProblem(base) == null ? base : 'Archive';
 }
 
 /// What an extraction made, and the password-protected files it left out.

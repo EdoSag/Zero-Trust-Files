@@ -6,12 +6,17 @@ import 'package:path/path.dart' as p;
 String uniqueName(String wanted, Iterable<String> taken) {
   final used = {for (final t in taken) t.toLowerCase()};
   if (!used.contains(wanted.toLowerCase())) return wanted;
-  final ext = _extension(wanted);
-  final base = wanted.substring(0, wanted.length - ext.length);
   for (var n = 2; ; n++) {
-    final candidate = '$base ($n)$ext';
+    final candidate = numberedName(wanted, n);
     if (!used.contains(candidate.toLowerCase())) return candidate;
   }
+}
+
+/// "scan (n).pdf" for "scan.pdf": the name [uniqueName] tries for [n].
+String numberedName(String wanted, int n) {
+  final ext = _extension(wanted);
+  final base = wanted.substring(0, wanted.length - ext.length);
+  return '$base ($n)$ext';
 }
 
 /// ".pdf" of "scan.pdf"; nothing for ".nomedia" or "Makefile".
