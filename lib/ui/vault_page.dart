@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../vault/vault_models.dart';
 import '../vault/vault_store.dart';
 import '../vault/vault_tree.dart';
+import 'archive_page.dart';
 import 'dialogs.dart';
 import 'phone_actions.dart';
 import 'settings_button.dart';
@@ -145,7 +146,14 @@ class _VaultPageState extends ConsumerState<VaultPage> {
   }
 
   void _view(VaultFile file) => Navigator.of(context).push<void>(
-    MaterialPageRoute(builder: (_) => VaultFileViewPage(file: file)),
+    MaterialPageRoute(
+      builder: (_) => isZip(file.name, file.mimeType)
+          ? ArchivePage(
+              source: VaultZip(file),
+              actions: vaultFileActions(ref, context.l10n, file),
+            )
+          : VaultFileViewPage(file: file),
+    ),
   );
 
   @override

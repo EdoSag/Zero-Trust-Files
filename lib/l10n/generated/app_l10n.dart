@@ -576,6 +576,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The folder and everything in it are deleted from your phone. This can\'t be undone.'**
   String get deletePhoneFolderBody;
+
+  /// No description provided for @extractAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract all'**
+  String get extractAll;
+
+  /// No description provided for @extractToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract to phone…'**
+  String get extractToPhone;
+
+  /// No description provided for @extractToVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract to vault…'**
+  String get extractToVault;
+
+  /// No description provided for @extractHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract here'**
+  String get extractHere;
+
+  /// No description provided for @extracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting…'**
+  String get extracting;
+
+  /// No description provided for @extractedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted to \"{name}\"'**
+  String extractedTo(String name);
+
+  /// No description provided for @extractedToVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted into the vault, encrypted'**
+  String get extractedToVault;
+
+  /// No description provided for @lockedLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 password-protected file was left out.} other{{count} password-protected files were left out.}}'**
+  String lockedLeftOut(int count);
+
+  /// No description provided for @zipLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item isn\'t shown: its name points outside the zip, or it is a link.} other{{count} items aren\'t shown: their names point outside the zip, or they are links.}}'**
+  String zipLeftOut(int count);
+
+  /// No description provided for @zipEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This zip is empty'**
+  String get zipEmpty;
+
+  /// No description provided for @zipUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This zip can\'t be read. It may be damaged, or not a zip.'**
+  String get zipUnreadable;
+
+  /// No description provided for @zipTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This zip is too large to unpack here, or it is packed in a way that could fill your phone.'**
+  String get zipTooLarge;
+
+  /// No description provided for @zipItemLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is password-protected inside the zip. ZT Files can\'t open those yet.'**
+  String get zipItemLocked;
+
+  /// No description provided for @compressToZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress to zip'**
+  String get compressToZip;
+
+  /// No description provided for @compressing.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing…'**
+  String get compressing;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

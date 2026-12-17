@@ -302,4 +302,72 @@ class AppL10nHe extends AppL10n {
   @override
   String get deletePhoneFolderBody =>
       'התיקייה וכל מה שבה יימחקו מהטלפון. אי אפשר לבטל את הפעולה.';
+
+  @override
+  String get extractAll => 'חילוץ הכול';
+
+  @override
+  String get extractToPhone => 'חילוץ לטלפון…';
+
+  @override
+  String get extractToVault => 'חילוץ לכספת…';
+
+  @override
+  String get extractHere => 'חילוץ לכאן';
+
+  @override
+  String get extracting => 'מחלץ…';
+
+  @override
+  String extractedTo(String name) {
+    return 'חולץ אל \"$name\"';
+  }
+
+  @override
+  String get extractedToVault => 'חולץ לכספת, מוצפן';
+
+  @override
+  String lockedLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count קבצים שמוגנים בסיסמה לא חולצו.',
+      one: 'קובץ אחד שמוגן בסיסמה לא חולץ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zipLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count פריטים לא מוצגים: השמות שלהם מובילים אל מחוץ לקובץ ה-zip, או שהם קישורים.',
+      one:
+          'פריט אחד לא מוצג: השם שלו מוביל אל מחוץ לקובץ ה-zip, או שהוא קישור.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zipEmpty => 'קובץ ה-zip ריק';
+
+  @override
+  String get zipUnreadable =>
+      'אי אפשר לקרוא את קובץ ה-zip הזה. ייתכן שהוא פגום, או שהוא לא קובץ zip.';
+
+  @override
+  String get zipTooLarge =>
+      'קובץ ה-zip הזה גדול מדי לחילוץ כאן, או שהוא ארוז בצורה שעלולה למלא את הטלפון.';
+
+  @override
+  String get zipItemLocked =>
+      'הקובץ הזה מוגן בסיסמה בתוך ה-zip. ‏ZT Files עדיין לא פותחת קבצים כאלה.';
+
+  @override
+  String get compressToZip => 'דחיסה ל-zip';
+
+  @override
+  String get compressing => 'דוחס…';
 }

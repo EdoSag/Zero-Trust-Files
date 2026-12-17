@@ -305,4 +305,72 @@ class AppL10nEn extends AppL10n {
   @override
   String get deletePhoneFolderBody =>
       'The folder and everything in it are deleted from your phone. This can\'t be undone.';
+
+  @override
+  String get extractAll => 'Extract all';
+
+  @override
+  String get extractToPhone => 'Extract to phone…';
+
+  @override
+  String get extractToVault => 'Extract to vault…';
+
+  @override
+  String get extractHere => 'Extract here';
+
+  @override
+  String get extracting => 'Extracting…';
+
+  @override
+  String extractedTo(String name) {
+    return 'Extracted to \"$name\"';
+  }
+
+  @override
+  String get extractedToVault => 'Extracted into the vault, encrypted';
+
+  @override
+  String lockedLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count password-protected files were left out.',
+      one: '1 password-protected file was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zipLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items aren\'t shown: their names point outside the zip, or they are links.',
+      one:
+          '1 item isn\'t shown: its name points outside the zip, or it is a link.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zipEmpty => 'This zip is empty';
+
+  @override
+  String get zipUnreadable =>
+      'This zip can\'t be read. It may be damaged, or not a zip.';
+
+  @override
+  String get zipTooLarge =>
+      'This zip is too large to unpack here, or it is packed in a way that could fill your phone.';
+
+  @override
+  String get zipItemLocked =>
+      'This file is password-protected inside the zip. ZT Files can\'t open those yet.';
+
+  @override
+  String get compressToZip => 'Compress to zip';
+
+  @override
+  String get compressing => 'Compressing…';
 }
