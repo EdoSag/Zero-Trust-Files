@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../archive/zip_files.dart';
 import '../common/file_types.dart';
 import '../common/system.dart';
 import '../l10n/l10n.dart';
@@ -185,4 +186,37 @@ Future<bool> phoneFileToVault(
     showMessage(context, move ? l.movedToVault : l.copiedToVault);
   }
   return done && move;
+}
+
+/// Packs the file or folder into a new zip beside it ("photos.zip"; a name
+/// already used gets " (2)"). True when the zip was made.
+Future<bool> compressPhoneEntry(
+  BuildContext context,
+  WidgetRef ref,
+  PhoneStorage storage,
+  PhoneEntry entry,
+) async {
+  final l = context.l10n;
+  final zips = ref.read(zipFilesProvider);
+  String? made;
+  final done = await attempt(
+    context,
+    () => withProgress(
+      context,
+      message: l.compressing,
+      run: (_) async {
+        final base = entry.isFolder
+            ? entry.name
+            : p.basenameWithoutExtension(entry.name);
+        final target = await storage.freePath(
+          p.dirname(entry.path),
+          '${base.isEmpty ? entry.name : base}.zip',
+        );
+        await zips.create(entry.path, target);
+        made = p.basename(target);
+      },
+    ),
+  );
+  if (done && context.mounted) showMessage(context, l.savedAs(made ?? ''));
+  return done;
 }

@@ -6,7 +6,7 @@ called **ZT Files**; in stores and on release pages, **Zero-Trust Files**.
 Built on [Zero-Trust-Core](https://github.com/EdoSag/Zero-Trust-Core). Part
 of the [Zero-Trust suite](https://zerotrust.bz).
 
-This is the first version (0.1.2). It has been tested in code, not yet on
+This is an early version (0.2.0). It has been tested in code, not yet on
 a phone.
 
 ## What it does
@@ -25,11 +25,18 @@ a phone.
   writes a decrypted copy to a folder you pick.
 - **Viewer**: pictures and plain text open inside the app. Other kinds show
   their details, with "Open in another app" and "Share".
+- **Zip files**: a zip opens like a folder, in both tabs. Look through its
+  folders, open a picture or text inside it, and extract all of it, one
+  folder or one file. A phone zip extracts to the phone or into the vault;
+  a vault zip only into the vault, encrypted. "Compress to zip" in the
+  Phone tab packs a file or folder into a new zip beside it.
 - **Settings**: the suite's own (account, lock, recovery key, look,
   language), plus what the vault holds and the phone's file access.
 
 Not in this version: receiving files shared from other apps, SD cards and
-USB drives, thumbnails, previews for video, audio and PDF, selecting
+USB drives, thumbnails, previews for video, audio and PDF, RAR, 7z and
+other archive formats, password-protected zip entries, compressing in the
+vault, selecting
 several files at once, moving a whole folder into the vault, shared vault
 folders, a recycle bin, and opening files for ZT Gallery, Mail and the
 browser. Android only for now.
@@ -61,6 +68,11 @@ What that means for files, plainly:
   to something outside the vault; "Open in another app" says so first. The
   app deletes its own temporary copy when the vault locks, on sign-out and
   when it starts; the other app may keep its own.
+- A zip in the vault is decrypted into the app's private cache while it
+  is open, and each file extracted from it waits there only until it is
+  encrypted into the vault; nothing from a vault zip is written to shared
+  storage. Those copies are deleted as soon as they are done with, and
+  also when the vault locks, on sign-out and when the app starts.
 - "All files access" (`MANAGE_EXTERNAL_STORAGE`) is what lets a file
   manager list and change shared storage on Android 11 and later. You turn
   it on in Android's own settings screen, and the vault works without it.
@@ -104,6 +116,14 @@ Settings > Appearance > Language.
   `dev.sagron.zerotrustfiles/storage`) only says where that folder is,
   whether "All files access" is on, opens Android's screen for it, and
   shows "Open with" through a `FileProvider` that is not exported.
+- Zips are read with the [archive](https://pub.dev/packages/archive)
+  package (MIT), in a background isolate (`lib/archive/`). A zip's names
+  are never used as paths as they come: a name that climbs out of the
+  folder ("../"), starts at the top or is a link is left out ("zip slip"),
+  and duplicates get " (2)" instead of overwriting. Against zip bombs, an
+  entry never unpacks past the size the zip declares, one extraction
+  stops at 4 GB, an entry over 16 MB may unpack to at most 200 times its
+  packed size, and a zip may list at most 100,000 entries.
 - Decrypted copies for other apps live in the app's private cache
   (`lib/common/temp_files.dart`) and are cleared on lock, sign-out and
   start.

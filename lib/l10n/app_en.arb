@@ -151,5 +151,41 @@
   "searchThisFolder": "Search this folder",
   "showHidden": "Show hidden files",
   "deletePhoneFileBody": "It's deleted from your phone. This can't be undone.",
-  "deletePhoneFolderBody": "The folder and everything in it are deleted from your phone. This can't be undone."
+  "deletePhoneFolderBody": "The folder and everything in it are deleted from your phone. This can't be undone.",
+  "extractAll": "Extract all",
+  "extractToPhone": "Extract to phone…",
+  "extractToVault": "Extract to vault…",
+  "extractHere": "Extract here",
+  "extracting": "Extracting…",
+  "extractedTo": "Extracted to \"{name}\"",
+  "@extractedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "extractedToVault": "Extracted into the vault, encrypted",
+  "lockedLeftOut": "{count, plural, =1{1 password-protected file was left out.} other{{count} password-protected files were left out.}}",
+  "@lockedLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zipLeftOut": "{count, plural, =1{1 item isn't shown: its name points outside the zip, or it is a link.} other{{count} items aren't shown: their names point outside the zip, or they are links.}}",
+  "@zipLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zipEmpty": "This zip is empty",
+  "zipUnreadable": "This zip can't be read. It may be damaged, or not a zip.",
+  "zipTooLarge": "This zip is too large to unpack here, or it is packed in a way that could fill your phone.",
+  "zipItemLocked": "This file is password-protected inside the zip. ZT Files can't open those yet.",
+  "compressToZip": "Compress to zip",
+  "compressing": "Compressing…"
 }

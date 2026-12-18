@@ -79,5 +79,20 @@
   "searchThisFolder": "חיפוש בתיקייה הזו",
   "showHidden": "הצגת קבצים מוסתרים",
   "deletePhoneFileBody": "הקובץ יימחק מהטלפון. אי אפשר לבטל את הפעולה.",
-  "deletePhoneFolderBody": "התיקייה וכל מה שבה יימחקו מהטלפון. אי אפשר לבטל את הפעולה."
+  "deletePhoneFolderBody": "התיקייה וכל מה שבה יימחקו מהטלפון. אי אפשר לבטל את הפעולה.",
+  "extractAll": "חילוץ הכול",
+  "extractToPhone": "חילוץ לטלפון…",
+  "extractToVault": "חילוץ לכספת…",
+  "extractHere": "חילוץ לכאן",
+  "extracting": "מחלץ…",
+  "extractedTo": "חולץ אל \"{name}\"",
+  "extractedToVault": "חולץ לכספת, מוצפן",
+  "lockedLeftOut": "{count, plural, =1{קובץ אחד שמוגן בסיסמה לא חולץ.} other{{count} קבצים שמוגנים בסיסמה לא חולצו.}}",
+  "zipLeftOut": "{count, plural, =1{פריט אחד לא מוצג: השם שלו מוביל אל מחוץ לקובץ ה-zip, או שהוא קישור.} other{{count} פריטים לא מוצגים: השמות שלהם מובילים אל מחוץ לקובץ ה-zip, או שהם קישורים.}}",
+  "zipEmpty": "קובץ ה-zip ריק",
+  "zipUnreadable": "אי אפשר לקרוא את קובץ ה-zip הזה. ייתכן שהוא פגום, או שהוא לא קובץ zip.",
+  "zipTooLarge": "קובץ ה-zip הזה גדול מדי לחילוץ כאן, או שהוא ארוז בצורה שעלולה למלא את הטלפון.",
+  "zipItemLocked": "הקובץ הזה מוגן בסיסמה בתוך ה-zip. ‏ZT Files עדיין לא פותחת קבצים כאלה.",
+  "compressToZip": "דחיסה ל-zip",
+  "compressing": "דוחס…"
 }

@@ -12,6 +12,7 @@ import '../common/sorting.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_access.dart';
 import '../phone/phone_storage.dart';
+import 'archive_page.dart';
 import 'dialogs.dart';
 import 'file_view_page.dart';
 import 'phone_actions.dart';
@@ -150,6 +151,14 @@ class _PhonePageState extends ConsumerState<PhonePage> {
         },
       ),
       (
+        icon: Icons.folder_zip_outlined,
+        label: l.compressToZip,
+        run: (context) async {
+          await compressPhoneEntry(context, ref, storage, e);
+          return false;
+        },
+      ),
+      (
         icon: Icons.delete_outline,
         label: l.delete,
         run: (context) => deletePhoneEntry(context, storage, e),
@@ -197,6 +206,11 @@ class _PhonePageState extends ConsumerState<PhonePage> {
               _then(transferPhoneEntry(context, storage, e, copy: true)),
         ),
         (
+          icon: Icons.folder_zip_outlined,
+          label: l.compressToZip,
+          onTap: () => _then(compressPhoneEntry(context, ref, storage, e)),
+        ),
+        (
           icon: Icons.delete_outline,
           label: l.delete,
           onTap: () => _then(deletePhoneEntry(context, storage, e)),
@@ -208,14 +222,19 @@ class _PhonePageState extends ConsumerState<PhonePage> {
   Future<void> _view(PhoneStorage storage, PhoneEntry e) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) => FileViewPage(
-          name: e.name,
-          size: e.size,
-          mimeType: mimeTypeOf(e.name),
-          date: e.modified,
-          load: () => File(e.path).readAsBytes(),
-          actions: _fileActions(storage, e),
-        ),
+        builder: (_) => isZip(e.name)
+            ? ArchivePage(
+                source: PhoneZip(storage, e),
+                actions: _fileActions(storage, e),
+              )
+            : FileViewPage(
+                name: e.name,
+                size: e.size,
+                mimeType: mimeTypeOf(e.name),
+                date: e.modified,
+                load: () => File(e.path).readAsBytes(),
+                actions: _fileActions(storage, e),
+              ),
       ),
     );
     _reload();

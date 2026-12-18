@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../archive/zip_reader.dart';
 import '../common/names.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_storage.dart';
@@ -207,6 +208,9 @@ String errorText(AppL10n l, Object error) => switch (error) {
   StorageLimitExceeded() => l.accountStorageFull,
   VaultIsLocked() => l.vaultLocked,
   AttachmentNotFound() => l.fileNotOnDevice,
+  ZipUnreadable() => l.zipUnreadable,
+  ZipTooLarge() => l.zipTooLarge,
+  ZipItemLocked() => l.zipItemLocked,
   FileSystemException() => l.phoneStorageError,
   _ => l.somethingWentWrong,
 };

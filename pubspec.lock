@@ -42,7 +42,7 @@ packages:
     source: hosted
     version: "1.0.5"
   archive:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: archive
       sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
@@ -1102,8 +1102,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/zero_trust_core"
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
-      resolved-ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
+      ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
+      resolved-ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
       url: "https://github.com/EdoSag/Zero-Trust-Core.git"
     source: git
     version: "1.4.0"
@@ -1111,8 +1111,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/zt_crypto"
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
-      resolved-ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
+      ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
+      resolved-ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
       url: "https://github.com/EdoSag/Zero-Trust-Core.git"
     source: git
     version: "0.3.2"
@@ -1120,8 +1120,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/zt_release_checks"
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
-      resolved-ref: 53597a6f53a449e4e6d877410ae1b3071868a85b
+      ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
+      resolved-ref: "53597a6f53a449e4e6d877410ae1b3071868a85b"
       url: "https://github.com/EdoSag/Zero-Trust-Core.git"
     source: git
     version: "0.2.0"

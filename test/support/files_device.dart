@@ -206,6 +206,7 @@ Future<Device> openDevice(
   FakeFileChooser? chooser,
   List<List<String>>? shared,
   String id = 'phone',
+  List<Override> overrides = const [],
 }) async {
   final device = Device(
     id,
@@ -214,6 +215,7 @@ Future<Device> openDevice(
       phoneAccessProvider.overrideWithValue(phone ?? FakePhoneAccess()),
       fileChooserProvider.overrideWithValue(chooser ?? FakeFileChooser()),
       shareFilesProvider.overrideWithValue((paths) async => shared?.add(paths)),
+      ...overrides,
     ],
   );
   await tester.runAsync(device.unlock);
