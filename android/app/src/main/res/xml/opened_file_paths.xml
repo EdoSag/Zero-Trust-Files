@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What "Open in another app" may hand over: a file in the phone's shared
+     storage, or a decrypted copy of a vault file (cache/opened, cleared
+     when the vault locks). Nothing else of the app's is reachable. -->
+<paths>
+    <external-path name="phone" path="."/>
+    <cache-path name="opened" path="opened/"/>
+</paths>

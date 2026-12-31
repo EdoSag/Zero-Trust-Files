@@ -1,0 +1,52 @@
+# Builds a signed release APK on every push to main and publishes it as a
+# GitHub Release, so the app can be downloaded and installed without Google
+# Play. Pull requests get the same build as a downloadable artifact (no
+# release), signed with a throwaway key, never the release keystore.
+#
+# The steps live in Zero-Trust-Core (.github/workflows/android-apk.yml),
+# shared by every app; see its header for what each run does.
+#
+# One-time setup (Settings > Secrets and variables > Actions > New secret):
+#   ANDROID_KEYSTORE_BASE64   the release keystore, base64 encoded
+#   ANDROID_KEYSTORE_PASSWORD its password (store and key use the same one)
+# Every build must be signed with the same keystore, or Android refuses to
+# install an update over the previous version.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only by default. Only the shared workflow's publish job writes.
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    # Pinned to a Core commit like the packages: this workflow handles the
+    # signing key, so a moving branch must not be able to change it.
+    uses: EdoSag/Zero-Trust-Core/.github/workflows/android-apk.yml@861c0fe66333a93ebf9b5fa95b2ec6e439f2143e # v1.5.0
+    permissions:
+      contents: write
+    with:
+      core-ref: 861c0fe66333a93ebf9b5fa95b2ec6e439f2143e # same commit as above
+      app-slug: zero-trust-files
+      app-title: Zero-Trust Files
+      app-id: files
+      after-apk: |
+        # Which key signed the APK, for the build log. Every Zero-Trust app
+        # carries the same certificate (the fingerprint on the website's
+        # install page); a pull request build shows its throwaway key here.
+        APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+        "$APKSIGNER" verify --print-certs "$APK" | grep "certificate SHA-256 digest"
+      publish: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ENV_FILE: ${{ secrets.ENV_FILE }}
