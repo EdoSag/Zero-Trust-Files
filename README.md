@@ -89,10 +89,10 @@ work the same in every app.
 
 ## Install
 
-There is no release yet. Once there is one, the signed APK will be on this
-repository's Releases page, like the other Zero-Trust apps. Every
-Zero-Trust app is signed with the same key, and Android only installs an
-update signed with it.
+Android: get the latest signed APK from this repository's
+[Releases](https://github.com/EdoSag/Zero-Trust-Files/releases/latest).
+Every Zero-Trust app is signed with the same key, and Android only installs
+an update signed with it.
 
 ## Languages
 
